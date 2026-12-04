@@ -25,4 +25,11 @@ Un campo adicional, como dirección, cumpleaños o categoría (familia, trabajo)
 Exportar a CSV.
 Un contador de contactos en el menú ("Agenda: 12 contactos").
 
-Mi consejo para un proyecto de primer semestre es no intentar todo: con persistencia, validaciones, editar y búsqueda flexible ya tendrías un proyecto bastante sólido, y el resto es pulido.
+Cambios que verás en el comportamiento:
+
+Validaciones y duplicados: agregar_contacto ahora devuelve (True/False, mensaje). Rechaza nombres vacíos, teléfonos que no sean números de 7 a 15 dígitos, correos sin @ o sin punto, y nombres repetidos.
+Búsqueda: buscar_contacto devuelve una lista y encuentra coincidencias parciales sin importar mayúsculas, así que "ana" encuentra "Ana López".
+Editar: la opción 4 es nueva. Si dejas un campo vacío con Enter, se conserva el valor anterior.
+Persistencia: los contactos se guardan al salir y se cargan al iniciar. Si el archivo no existe o está dañado, el programa empieza con la agenda vacía en lugar de caerse.
+Listado y formato: lista() devuelve los contactos ordenados alfabéticamente, y el formato de impresión vive en __str__, así que ya no se repite.
+Menú: más corto y con un contador de contactos. Todo está dentro de main(), protegido con if __name__ == "__main__":.
