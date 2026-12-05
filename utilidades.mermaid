@@ -1,0 +1,78 @@
+flowchart TB
+    subgraph SD["Datos"]
+        contactos[("contactos<br/>lista global")]
+        clase["Contacto<br/>nombre, telefono, correo<br/>__str__"]
+    end
+
+    subgraph SV["validar_datos"]
+        v0(["validar_datos(nombre, telefono, correo)"]) --> v1{"¿nombre vacío?"}
+        v1 -->|"Sí"| v1a(["Error: nombre vacío"])
+        v1 -->|"No"| v2{"¿teléfono no es solo dígitos?"}
+        v2 -->|"Sí"| v2a(["Error: solo números"])
+        v2 -->|"No"| v3{"¿largo menor que 7 o mayor que 15?"}
+        v3 -->|"Sí"| v3a(["Error: entre 7 y 15 dígitos"])
+        v3 -->|"No"| v4{"¿falta @ o punto en el correo?"}
+        v4 -->|"Sí"| v4a(["Error: correo no válido"])
+        v4 -->|"No"| v5(["Devuelve None: todo bien"])
+    end
+
+    subgraph SB["buscar_exacto"]
+        b0(["buscar_exacto(nombre)"]) --> b1{"¿Quedan contactos por revisar?"}
+        b1 -->|"Sí"| b2{"¿nombres iguales sin importar mayúsculas?"}
+        b2 -->|"Sí"| b3(["Devuelve c"])
+        b2 -->|"No"| b1
+        b1 -->|"No"| b4(["Devuelve None"])
+    end
+
+    subgraph SA["agregar_contacto"]
+        a0(["agregar_contacto(nombre, telefono, correo)"]) --> a1["error = validar_datos(...)"]
+        a1 --> a2{"¿hay error?"}
+        a2 -->|"Sí"| a3(["Devuelve False, error"])
+        a2 -->|"No"| a4{"¿buscar_exacto encuentra el nombre?"}
+        a4 -->|"Sí"| a5(["Devuelve False, ya existe"])
+        a4 -->|"No"| a6["contactos.append(Contacto(...))"]
+        a6 --> a7(["Devuelve True, contacto agregado"])
+    end
+
+    subgraph SE["eliminar_contacto"]
+        e0(["eliminar_contacto(nombre)"]) --> e1["c = buscar_exacto(nombre)"]
+        e1 --> e2{"¿c es None?"}
+        e2 -->|"Sí"| e3(["Devuelve False"])
+        e2 -->|"No"| e4["contactos.remove(c)"]
+        e4 --> e5(["Devuelve True"])
+    end
+
+    subgraph SR["buscar_contacto"]
+        r0(["buscar_contacto(texto)"]) --> r1["resultados = lista vacía"]
+        r1 --> r2{"¿Quedan contactos por revisar?"}
+        r2 -->|"Sí"| r3{"¿el texto está en el nombre?"}
+        r3 -->|"Sí"| r4["resultados.append(c)"]
+        r4 --> r2
+        r3 -->|"No"| r2
+        r2 -->|"No"| r5(["Devuelve resultados"])
+    end
+
+    subgraph SM["editar_contacto"]
+        d0(["editar_contacto(nombre, nuevo_telefono, nuevo_correo)"]) --> d1["c = buscar_exacto(nombre)"]
+        d1 --> d2{"¿c es None?"}
+        d2 -->|"Sí"| d3(["Devuelve False, no encontrado"])
+        d2 -->|"No"| d4["telefono y correo: usa el nuevo o conserva el actual"]
+        d4 --> d5["error = validar_datos(...)"]
+        d5 --> d6{"¿hay error?"}
+        d6 -->|"Sí"| d7(["Devuelve False, error"])
+        d6 -->|"No"| d8["Actualiza c.telefono y c.correo"]
+        d8 --> d9(["Devuelve True, contacto actualizado"])
+    end
+
+    subgraph SL["lista"]
+        l0(["lista()"]) --> l1["sorted(contactos) por nombre en minúsculas"]
+        l1 --> l2(["Devuelve la lista ordenada"])
+    end
+
+    a1 -.-> v0
+    a4 -.-> b0
+    e1 -.-> b0
+    d1 -.-> b0
+    d5 -.-> v0
+    a6 -.-> clase
+    a6 -.-> contactos
