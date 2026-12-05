@@ -1,0 +1,37 @@
+flowchart TD
+    inicio(["Inicio: main()"]) --> menu["mostrar_menu()"]
+    menu --> cont["Muestra: Contactos en la agenda"]
+    cont --> inp["opcion = input(...).strip()"]
+    inp --> op{"¿Qué opción?"}
+
+    op -->|"1"| a1["Pide nombre, teléfono y correo"]
+    a1 --> a1b["agregar_contacto(...)<br/>devuelve ok, mensaje"]
+    a1b --> a1c["print(mensaje)"]
+
+    op -->|"2"| b1["Pide el nombre a eliminar"]
+    b1 --> b2{"eliminar_contacto(nombre)"}
+    b2 -->|"True"| b3["Contacto eliminado"]
+    b2 -->|"False"| b4["Contacto no encontrado"]
+
+    op -->|"3"| c1["Pide el texto a buscar"]
+    c1 --> c2["mostrar_contactos(buscar_contacto(texto))"]
+
+    op -->|"4"| d1["Pide nombre, nuevo teléfono y nuevo correo"]
+    d1 --> d2["editar_contacto(...)<br/>devuelve ok, mensaje"]
+    d2 --> d3["print(mensaje)"]
+
+    op -->|"5"| e1["mostrar_contactos(lista())"]
+
+    op -->|"otra"| f1["Opción inválida"]
+
+    op -->|"6"| g1["¡Hasta luego!"]
+    g1 --> g2["break"]
+    g2 --> fin(["Fin del programa"])
+
+    a1c --> menu
+    b3 --> menu
+    b4 --> menu
+    c2 --> menu
+    d3 --> menu
+    e1 --> menu
+    f1 --> menu
